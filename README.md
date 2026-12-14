@@ -1,5 +1,7 @@
 # argus
 
+> **Stack note:** Focused on static supply-chain scanning across package ecosystems & lockfiles. For runtime coding-agent hooks and review rules, start with [vibeguard](https://github.com/majiayu000/vibeguard).
+
 [![CI](https://github.com/majiayu000/argus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/majiayu000/argus/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
