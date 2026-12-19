@@ -14,13 +14,14 @@ with ecosystem-specific static rules; neither a matching digest nor a clean
 static scan proves that an artifact is safe. See the matrix below and the
 "Status" section for the implemented capability snapshot.
 
-[`v0.3.0`](https://github.com/majiayu000/argus/releases/tag/v0.3.0) is the current
-immutable binary release, and the workspace release contract targets `v0.3.0`.
-GitHub Release metadata is authoritative for publication status, dates, and
-assets. By product decision, the protected
+The workspace release contract targets `v0.4.0`.
+[GitHub Releases](https://github.com/majiayu000/argus/releases) lists published
+versions. GitHub Release metadata is authoritative for publication status,
+dates, and assets. Use the pins below only after the release is published.
+By product decision, the protected
 `v1` branch intentionally remains on `v0.2.1` until Argus reaches an explicitly
 approved `v1.0` stability boundary. Action consumers should pin
-`majiayu000/argus@v0.3.0`; high-assurance environments may instead pin the full
+`majiayu000/argus@v0.4.0`; high-assurance environments may instead pin the full
 release commit. The operator sequence and verification boundary are documented
 in [`docs/releasing.md`](docs/releasing.md).
 
@@ -45,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
-      - uses: majiayu000/argus@v0.3.0
+      - uses: majiayu000/argus@v0.4.0
         with:
           scanType: lockfile
           path: package-lock.json
@@ -76,11 +77,11 @@ For local investigation, download the asset for the exact platform, verify its
 GitHub attestation, and extract the archive:
 
 ```sh
-gh release download v0.3.0 --repo majiayu000/argus \
-  --pattern 'argus-v0.3.0-aarch64-apple-darwin.tar.gz'
-gh release verify-asset v0.3.0 \
-  argus-v0.3.0-aarch64-apple-darwin.tar.gz --repo majiayu000/argus
-tar -xzf argus-v0.3.0-aarch64-apple-darwin.tar.gz
+gh release download v0.4.0 --repo majiayu000/argus \
+  --pattern 'argus-v0.4.0-aarch64-apple-darwin.tar.gz'
+gh release verify-asset v0.4.0 \
+  argus-v0.4.0-aarch64-apple-darwin.tar.gz --repo majiayu000/argus
+tar -xzf argus-v0.4.0-aarch64-apple-darwin.tar.gz
 ./argus lockfile-scan package-lock.json --format json
 ```
 
@@ -88,8 +89,8 @@ tar -xzf argus-v0.3.0-aarch64-apple-darwin.tar.gz
 
 All rows describe current code on `main`. Each immutable release tag and its
 release manifest commit define that release's binary contents. The
-[`[0.3.0]`](CHANGELOG.md#030---2026-09-02) section describes the current
-published release. GitHub Release metadata is authoritative for whether a
+[`[0.4.0]`](CHANGELOG.md#040---2026-12-19) section describes the changes
+since v0.3.0. GitHub Release metadata is authoritative for whether a
 version has been published.
 
 | Ecosystem | CLI command | Integrity source | Artifact and inspected surfaces | Explicit limitations |
@@ -415,9 +416,9 @@ native decision/exit-code contract remain available through the existing
 outputs. Every invocation must pass `githubToken: ${{ github.token }}` for the
 authenticated release download and attestation verification path; Argus does
 not fall back to anonymous GitHub API requests. Pin
-`uses: majiayu000/argus@v0.3.0`, or use
-`majiayu000/argus@0c991479d909c1246329c9410f39f7291dd7cece` when an immutable
-Action source commit is required. The protected `v1` branch is deliberately not
+`uses: majiayu000/argus@v0.4.0`, or use
+the full commit SHA recorded in the verified release manifest when an
+immutable Action source commit is required. The protected `v1` branch is deliberately not
 the current release channel yet.
 
 The aggregate decision is the worst package decision, and coverage is stated
@@ -895,21 +896,21 @@ local set anytime with `pre-commit run --all-files`.
 
 ## Status
 
-Argus `v0.3.0` was published on 2026-09-02 as an immutable GitHub Release with
-21 assets: raw binaries and archives for five native targets, checksums,
-documentation, and Sigstore attestations. Pin the exact release and select the
-asset for your target; for example:
+The `v0.4.0` release workflow builds raw binaries and archives for five
+native targets, plus a manifest, checksums, documentation and Sigstore
+attestations. After publication, pin the exact release and verify the asset
+for your target.
 
 ```sh
-gh release download v0.3.0 --repo majiayu000/argus \
-  --pattern 'argus-v0.3.0-aarch64-apple-darwin.tar.gz'
-gh release verify-asset v0.3.0 \
-  argus-v0.3.0-aarch64-apple-darwin.tar.gz --repo majiayu000/argus
+gh release download v0.4.0 --repo majiayu000/argus \
+  --pattern 'argus-v0.4.0-aarch64-apple-darwin.tar.gz'
+gh release verify-asset v0.4.0 \
+  argus-v0.4.0-aarch64-apple-darwin.tar.gz --repo majiayu000/argus
 ```
 
 There is no package-registry distribution. The protected `v1` Action branch
 intentionally remains on the verified `v0.2.1` release commit and is not the
-recommended channel for `v0.3.0`. Build from source against `main` only when you
+recommended channel for `v0.4.0`. Build from source against `main` only when you
 intentionally want the source-tree state recorded in the [`CHANGELOG`](CHANGELOG.md).
 
 Baseline capability snapshot (as of 2026-07-18; see `[0.2.0]` for subsequent
