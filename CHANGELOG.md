@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Replace Chrono with Jiff for Rust timestamp APIs. UTC timestamps in reports,
+## [0.4.0] - 2026-12-19
+
+- **Breaking Rust API change.** Replace Chrono with Jiff for timestamps. UTC timestamps in reports,
   snapshots and caches retain their existing RFC 3339 format. Timestamp inputs
   containing leap seconds now report an error.
 
